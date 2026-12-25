@@ -1,6 +1,6 @@
-# O3 Family — App Development
+# O₃ Family — App Development
 
-The O3 family is a set of Rust crates and apps that fit together: a DSP engine, a plugin layer, a
+The O₃ family is a set of Rust crates and apps that fit together: a DSP engine, a plugin layer, a
 UI runtime, graphics crates, and the Studio apps built on top of them.
 
 ## Zero dependencies
