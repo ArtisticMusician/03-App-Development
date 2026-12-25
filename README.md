@@ -74,6 +74,23 @@ Rules the code follows:
 **Roadmap:**
 - Keep growing the DSP set through the o3dsp Studio node review.
 - Hold the no-allocation rule as new modules are added.
+- New DSP for the polyphonic synth:
+  - **Polyphonic voice allocator** — note stack, voice stealing, per-voice state, glide, unison
+    per voice, voice count.
+  - **Voice engine** — osc → warp → filter → amp per voice, summed to the mixer.
+  - **Multi-segment envelope** — drawn point curves instead of fixed ADSR shapes.
+  - **Warp modes** — FM, phase distortion, ring mod, and distortion applied to the wavetable
+    read; two at once; smooth frame interpolation.
+  - **Wavetable builder** — build wavetable frames and mip pyramid from a `.wav` file.
+  - **Sample oscillator** — loop start/end, crossfade, rate, slicing, playback modes.
+  - **Multisample / SFZ** — parser, key and velocity mapping, zones.
+  - **Spectral oscillator** — harmonic resynthesis, timbre shift, scan rate, transient handling.
+  - **FX routing** — two busses, series and parallel dual filters, and low/high, low/mid/high,
+    and mid/side splitters.
+  - **Mod matrix expansion** — 10 LFOs, 4 envelopes, editable source and aux curves, per-mod
+    bypass and reorder, any module as a source.
+  - **LFO shape tables** — drawn shapes as wavetables, with BPM grid, phase, and direction.
+  - **Arpeggiator and clip sequencer** — MIDI-driven patterns with swing, chance, and gate.
 
 ### o3crust — VST3 and CLAP plugin layer
 
