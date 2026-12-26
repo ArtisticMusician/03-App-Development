@@ -29,7 +29,7 @@ Rules the code follows:
 
 | Crate / App | What it is | Lines of Rust | Tests | Status |
 |---|---|---:|---:|---|
-| o3dsp | DSP engine | 95,320 | 1,175 | Built and tested |
+| o3dsp | DSP engine | 106,556 | 1,253 | Built and tested |
 | o3crust | VST3 / CLAP plugin layer | 24,237 | 91 | Built and tested |
 | o3gui | Window, input, and UI runtime | 36,183 | 159 | Built and tested |
 | o3svg | SVG parser and CPU renderer | 11,611 | 47 | Built and tested |
@@ -68,29 +68,32 @@ Rules the code follows:
   DC removal).
 - Routing: processor chain, parallel processor, `AudioGraph` (zero-allocation after `compile`),
   iterator adapters.
-- 1,175 test functions, including counting-allocator tests that fail if a hot path touches the
+- Polyphonic synth:
+  - **Polyphonic voice allocator** — note stack, voice stealing (idle, then releasing, then
+    oldest held), per-voice state, glide, unison, voice count.
+  - **Voice engine** — osc → filter → amp per voice, summed to the mixer.
+  - **Multi-segment envelope** — drawn point curves instead of fixed ADSR shapes, with sustain
+    point, loop, and release.
+  - **Warp modes** — FM, phase distortion, ring mod, and distortion applied to the wavetable
+    read; two slots at once.
+  - **Wavetable builder** — builds wavetable frames from a slice, `AudioBuffer`, or `.wav`
+    bytes for `WavetableOscillator::from_frames`.
+  - **Sample oscillator** — slice, loop start/end, loop crossfade, rate and semitone play,
+    one-shot, loop, and reverse modes.
+  - **Multisample / SFZ** — parser, key and velocity mapping, zones, zero-allocation lookup.
+  - **Spectral oscillator** — harmonic resynthesis, timbre shift, scan rate, transient handling.
+  - **FX routing** — two filter slots (serial, parallel, split) and low/high, low/mid/high, and
+    mid/side splitters.
+  - **Mod matrix expansion** — per-slot bypass, slot reorder, editable custom curves, and
+    shared aux curves.
+  - **LFO shape tables** — drawn shapes with BPM grid, phase, and direction.
+  - **Arpeggiator and clip sequencer** — note-event patterns with swing, chance, and gate.
+- 1,253 test functions, including counting-allocator tests that fail if a hot path touches the
   heap.
 
 **Roadmap:**
 - Keep growing the DSP set through the o3dsp Studio node review.
 - Hold the no-allocation rule as new modules are added.
-- New DSP for the polyphonic synth:
-  - **Polyphonic voice allocator** — note stack, voice stealing, per-voice state, glide, unison
-    per voice, voice count.
-  - **Voice engine** — osc → warp → filter → amp per voice, summed to the mixer.
-  - **Multi-segment envelope** — drawn point curves instead of fixed ADSR shapes.
-  - **Warp modes** — FM, phase distortion, ring mod, and distortion applied to the wavetable
-    read; two at once; smooth frame interpolation.
-  - **Wavetable builder** — build wavetable frames and mip pyramid from a `.wav` file.
-  - **Sample oscillator** — loop start/end, crossfade, rate, slicing, playback modes.
-  - **Multisample / SFZ** — parser, key and velocity mapping, zones.
-  - **Spectral oscillator** — harmonic resynthesis, timbre shift, scan rate, transient handling.
-  - **FX routing** — two busses, series and parallel dual filters, and low/high, low/mid/high,
-    and mid/side splitters.
-  - **Mod matrix expansion** — 10 LFOs, 4 envelopes, editable source and aux curves, per-mod
-    bypass and reorder, any module as a source.
-  - **LFO shape tables** — drawn shapes as wavetables, with BPM grid, phase, and direction.
-  - **Arpeggiator and clip sequencer** — MIDI-driven patterns with swing, chance, and gate.
 
 ### o3crust — VST3 and CLAP plugin layer
 
